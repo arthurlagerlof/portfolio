@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "funding-advisor",
+    "repo_name": null,
+    "title": "Funding Advisor",
+    "description": "AI-powered funding advisor that uses OpenAI API to perform web searches for information on investors and companies. Aimed to help Business Turku clients find funding opportunities, though it wasn't selected for implementation.",
+    "development": "Developed by a team of four over three days at the Since AI Hackathon 2025. I configured OpenAI models, contributed to tech stack decisions (especially choosing SQLite for local data storage) and helped coordinate the team while collaborating with my teammates.",
+    "tech_stack": [
+      { "category": "Frontend", "items": ["React", "Vite"] },
+      { "category": "Backend", "items": ["Node.js", "Express", "OpenAI"] },
+      { "category": "Database", "items": ["SQLite"] }
+    ],
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/Jathosn/AI-funding-advisor-demo" },
+      { "label": "Demo video", "url": "https://youtu.be/miDlZqOv9Qc?si=RVRKIdpmvlFTYyr7" }
+    ],
+    "images": []
+  },
+  {
+    "slug": "zonetask",
+    "repo_name": null,
+    "title": "ZoneTask",
+    "description": "ZoneTask is a web app that connects local service providers with nearby customers through location-based matching. Currently in beta stage getting its first users.",
+    "development": "I've been developing ZoneTask solo since July 2025, building full-stack functionality from concept to demo. Currently ZoneTask is deployed on Vercel and Render.",
+    "tech_stack": [
+      { "category": "Frontend", "items": ["React", "Leaflet"] },
+      { "category": "Backend", "items": ["FastAPI"] },
+      { "category": "Database", "items": ["PostgreSQL", "PostGIS"] },
+      { "category": "Authentication", "items": ["JWT", "bcrypt"] },
+      { "category": "Deployment", "items": ["Render", "Vercel"] }
+    ],
+    "links": [{ "label": "View app", "url": "https://zonetask.app/about" }],
+    "images": []
+  },
+  {
+    "slug": "coin-escape",
+    "repo_name": "pygame-project",
+    "title": "Coin Escape",
+    "description": "Coin Escape is a 2D stealth game made in Pygame where the player navigates randomly generated maps while collecting coins and avoiding an increasingly aggressive enemy.",
+    "development": "Developed by myself as a project for the Advanced Course in Programming, demonstrating game development fundamentals including enemy path-finding, sprite management, and level progression.",
+        "tech_stack": [],
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/arthurlagerlof/pygame-project" },
+          { "label": "View course", "url": "#advanced-course" }
+        ],
+        "images": []
+  },
+  {
+    "slug": "bokacha",
+    "repo_name": "Bokacha",
+    "title": "Bokachá",
+    "description": "Website for Bokachá, a boba tea and Vietnamese coffee café in Turku.",
+    "development": "Developed by myself as freelance work for the café.",
+        "tech_stack": [],
+        "links": [{ "label": "View website", "url": "https://bokacha.fi" }],
+        "images": [
+          { "src": "images/taro-boba.png", "alt": "Taro Boba Tea" },
+          { "src": "images/bokacha-cake.png", "alt": "Bokachá Cake" }
+        ]
+  }
+]

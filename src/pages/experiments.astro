@@ -1,0 +1,121 @@
+---
+import { defaultSettings, images, palettes } from '../experiments/config';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Study in Water</title>
+    <script is:inline>
+      document.documentElement.classList.add('watercolor-veil');
+      setTimeout(() => {
+        if (!document.documentElement.dataset.watercolorStarted) {
+          document.documentElement.classList.remove('watercolor-veil');
+        }
+      }, 8000);
+    </script>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/">← Back to portfolio</a>
+      <header>
+        <p class="eyebrow">A rendering experiment</p>
+        <h1>A Study in Water</h1>
+        <p class="subtitle">An image interpreted as pigment moving across wet paper.</p>
+      </header>
+
+      <figure>
+        <div class="wash-field" id="wash-field">
+          <img id="source-image" src={images.mountains.src} alt={images.mountains.alt} width="1730" height="1153" />
+        </div>
+        <figcaption><a id="source-link" href={images.mountains.src} target="_blank" rel="noopener">Open original image</a></figcaption>
+      </figure>
+
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Experiment controls</h2>
+        <p>Scroll faster to re-wet the image. These sliders set the maximum effect.</p>
+        <fieldset id="controls" disabled>
+          <label>
+            Source image
+            <select id="image">
+              {Object.entries(images).map(([name, image]) => <option value={name}>{image.label}</option>)}
+            </select>
+          </label>
+          <label>
+            Diffusion speed
+            <input id="diffusion" type="range" min="0" max="1" step="0.01" value={defaultSettings.diffusionSpeed} />
+          </label>
+          <label>
+            Diffusion intensity
+            <input id="intensity" type="range" min="0" max="1" step="0.01" value={defaultSettings.diffusionIntensity} />
+          </label>
+          <label>
+            Wetness
+            <input id="wetness" type="range" min="0" max="1" step="0.01" value={defaultSettings.wetness} />
+          </label>
+          <label>
+            Pigment accumulation
+            <input id="accumulation" type="range" min="0" max="1" step="0.01" value={defaultSettings.edgeAccumulation} />
+          </label>
+          <label>
+            Animation speed
+            <input id="speed" type="range" min="0" max="2.5" step="0.05" value={defaultSettings.animationSpeed} />
+          </label>
+          <label>
+            Palette
+            <select id="palette">
+              {Object.entries(palettes).map(([name, palette]) => <option value={name}>{palette.label}</option>)}
+            </select>
+          </label>
+          <label class="checkbox">
+            <input id="original" type="checkbox" />
+            Show original
+          </label>
+          <div class="buttons">
+            <button type="button" id="pause">Pause animation</button>
+            <button type="button" id="regenerate">Regenerate</button>
+          </div>
+        </fieldset>
+        <p id="status" role="status">The watercolor experiment requires JavaScript and WebGL.</p>
+      </section>
+    </main>
+    <script>
+      import '../experiments/main';
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    background: #f6f3eb;
+    color: #27383a;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: #405d60; }
+  header { margin: 2rem 0 1.5rem; }
+  .eyebrow { color: #627475; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; }
+  .subtitle { max-width: 38rem; color: #526669; }
+  figure { margin: 0; }
+  .wash-field { position: relative; overflow: hidden; }
+  #source-image { display: block; width: 100%; height: auto; }
+  :global(.watercolor-veil) #source-image { opacity: 0; }
+  :global(.watercolor-canvas) { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  figcaption { margin-top: 0.5rem; font-size: 0.85rem; }
+  .controls { margin-top: 2rem; }
+  .controls h2 { font-size: 1rem; }
+  fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 1.2rem; border: 0; padding: 0; margin: 0; }
+  label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+  input[type="range"] { width: 150px; accent-color: #527b7b; }
+  .checkbox { display: flex; align-items: center; min-height: 2.3rem; }
+  select, button { font: inherit; color: inherit; background: #fffdf8; border: 1px solid #9aabaa; border-radius: 3px; padding: 0.4rem 0.65rem; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  #status { color: #526669; font-size: 0.85rem; }
+</style>

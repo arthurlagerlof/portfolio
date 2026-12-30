@@ -1,3 +1,6 @@
+---
+const projectsApi = import.meta.env.PUBLIC_PROJECTS_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8000' : '');
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arthur Lagerlöf - Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script is:inline>
+        // Blur the photos from the first paint; reveal them if the renderer script never runs.
+        document.documentElement.classList.add('watercolor-veil');
+        setTimeout(() => {
+            if (!document.documentElement.dataset.watercolorStarted) {
+                document.documentElement.classList.remove('watercolor-veil');
+            }
+        }, 8000);
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="favicon.ico?">
 </head>
@@ -29,16 +41,17 @@
                 <img src="images/3.jpg" alt="Background" class="hero-image">
                 <img src="images/4.jpg" alt="Background" class="hero-image">
                 <img src="images/5.jpg" alt="Background" class="hero-image">
+                <div class="hero-watercolor" aria-hidden="true"></div>
             </div>
             <div class="hero-content">
                 <h1>Arthur Lagerlöf</h1>
-                <p>Web Application Developer</p>
+                <p>Web App Developer</p>
                 <div class="hero-cta">
-                    <a href="#about" class="cta-button">About Me</a>
+                    <a href="#about" class="cta-button">About</a>
                     <span class="cta-separator"></span>
-                    <a href="#projects" class="cta-button">My Projects</a>
+                    <a href="#projects" class="cta-button">Projects</a>
                     <span class="cta-separator"></span>
-                    <a href="#contact" class="cta-button">Get In Touch</a>
+                    <a href="#contact" class="cta-button">Contact</a>
                 </div>
             </div>
         </section>
@@ -46,42 +59,25 @@
         <div class="content-wrapper">
             <section id="about">
                 <div class="container about-content">
-                    <div class="title-button-container">
-                        <h3 id="courses-title" style="display: none;">Programming and Web Development Courses</h3>
-                        <button id="minimize-btn" class="minimize-button" style="display: none;">Click to minimize</button>
-                    </div>
                     <div id="about-content" class="about-text">
                         <div class="about-header">
                             <img src="images/me.jpeg" alt="Arthur Lagerlöf" class="profile-photo">
-                            <h2>About Me</h2>
+                            <h2>About me</h2>
                         </div>
-                        <p>As the sole developer of ZoneTask and a bookkeeper for Makarlan Talli Oy, I combine analytical skills with technical software development. I'm fluent in Swedish, Finnish, and English, with basic conversational proficiency in German and Spanish, which helps me communicate effectively with diverse teams. I enjoy solving challenges through code and creating practical solutions.</p>
-                    </div>
-                    <div class="cards-container" id="cards-container" style="display: none;">
-                    <div class="cards-wrapper" id="cards-wrapper">
+                        <p>I’m the solo founder of ZoneTask, co-founder of Complee and a bookkeeper for Makarlan Talli Oy.<br>
+                        I'm fluent in Swedish, Finnish, and English, with basic conversational proficiency in German and Spanish, which helps me communicate effectively with diverse teams.<br>
+                        I enjoy solving challenges through code and creating practical solutions.</p>
                     </div>
                 </div>
-                    <div id="education-panel" class="education-panel">
-                        <h2>Education</h2>
-                        <p class="education-subtitle">Currently studying at Katedralskolan i Åbo</p>
-                        <a href="https://info.edu.turku.fi/katedral/" target="_blank" class="education-cta">
-                            <p>Katedralskolan i Åbo</p>
-                            <p class="education-subtitle">Upper Secondary School</p>
-                        </a>
-                        <div class="education-cta">
-                            <p>Programming and Web Development Courses</p>
-                            <p class="education-subtitle">Click to view courses</p>
-                        </div>
-                    </div>
-                </div>
-                <p class="certificates-note" id="certificates-note" style="display: none;">Course certificates available on request</p>
             </section>
 
             <section id="projects">
                 <div class="container">
                     <h2 class="projects-title">Projects</h2>
-                    <div class="projects-grid">
-                        <div class="project-card" data-index="0">
+                    <div class="projects-carousel" role="region" aria-roledescription="carousel"                     aria-label="Projects" data-api={projectsApi}>
+                      <div class="project-stage">
+                        <div class="project-card" data-slug="funding-advisor">
+                          <div class="project-details">
                             <h3 class="card-title">Funding Advisor</h3>
                             <p>AI-powered funding advisor that uses OpenAI API to perform web searches for information on investors and companies. Aimed to help Business Turku clients find funding opportunities, though it wasn't selected for implementation.</p>
                             <div class="tech-stack">
@@ -111,16 +107,14 @@
                                 </div>
                             </div>
                             <div class="development-panel">
-                                <p>Developed by a team of four over three days at the Since AI Hackathon. I configured OpenAI models, contributed to tech stack decisions (especially choosing SQLite for local data storage) and helped coordinate the team while collaborating with my teammates.</p>
+                                <p>Developed by a team of four over three days at the Since AI Hackathon 2025. I configured OpenAI models, contributed to tech stack decisions (especially choosing SQLite for local data storage) and helped coordinate the team while collaborating with my teammates.</p>
                             </div>
-                            <a href="https://github.com/Jathosn/AI-funding-advisor-demo" target="_blank" class="project-link">
-                                <button class="view-project-btn">GitHub</button>
-                            </a>
-                            <a href="https://youtu.be/miDlZqOv9Qc?si=RVRKIdpmvlFTYyr7" target="_blank" class="project-link">
-                                <button class="view-project-btn watch-demo-btn">Demo Video</button>
-                            </a>
+                            <a href="https://github.com/Jathosn/AI-funding-advisor-demo" target="_blank" class="project-link view-project-btn">GitHub</a>
+                            <a href="https://youtu.be/miDlZqOv9Qc?si=RVRKIdpmvlFTYyr7" target="_blank" class="project-link view-project-btn">Demo video</a>
+                          </div>
                         </div>
-                        <div class="project-card" data-index="1">
+                        <div class="project-card" data-slug="zonetask">
+                          <div class="project-details">
                             <h3>ZoneTask</h3>
                             <p>ZoneTask is a web app that connects local service providers with nearby customers through location-based matching. Currently in beta stage getting its first users.</p>
                             <div class="tech-stack">
@@ -153,37 +147,34 @@
                                             <li>bcrypt</li>
                                         </ul>
                                     </div>
-                                    <div class="tech-category" title="Docker will be used in production later instead of Render and Vercel">
+                                    <div class="tech-category">
                                         <h5>Deployment</h5>
                                         <ul>
                                             <li>Render</li>
                                             <li>Vercel</li>
-                                            <li class="docker-item">Docker</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                             <div class="development-panel">
-                                <p>I've been developing ZoneTask solo since July 2025, building full-stack functionality from concept to demo. Currently ZoneTask is deployed on Vercel and Render, with Docker planned for future production deployment.</p>
+                                <p>I've been developing ZoneTask solo since July 2025, building full-stack functionality from concept to demo. Currently ZoneTask is deployed on Vercel and Render.</p>
                             </div>
-                            <a href="https://zonetask.app/about" target="_blank" class="project-link">
-                                <button class="view-project-btn">View Demo</button>
-                            </a>
+                            <a href="https://zonetask.app/about" target="_blank" class="project-link view-project-btn">View app</a>
+                          </div>
                         </div>
-                        <div class="project-card" data-index="2">
+                        <div class="project-card" data-slug="coin-escape">
+                          <div class="project-details">
                             <h3>Coin Escape</h3>
                             <p>Coin Escape is a 2D stealth game made in Pygame where the player navigates randomly generated maps while collecting coins and avoiding an increasingly aggressive enemy.</p>
                             <div class="development-panel">
                                 <p>Developed by myself as a project for the Advanced Course in Programming, demonstrating game development fundamentals including enemy path-finding, sprite management, and level progression.</p>
                             </div>
-                            <a href="https://github.com/arthurlagerlof/pygame-project" target="_blank" class="project-link">
-                                <button class="view-project-btn">GitHub</button>
-                            </a>
-                            <a href="#" class="project-link" onclick="scrollToAdvancedCourse(); return false;">
-                                <button class="view-project-btn view-course-btn">View Course</button>
-                            </a>
+                            <a href="https://github.com/arthurlagerlof/pygame-project" target="_blank" class="project-link view-project-btn">GitHub</a>
+                            <a href="#" class="project-link view-project-btn" onclick="scrollToAdvancedCourse(); return false;">View course</a>
+                          </div>
                         </div>
-                        <div class="project-card" data-index="3">
+                        <div class="project-card" data-slug="bokacha">
+                          <div class="project-details">
                             <h3>Bokachá</h3>
                             <p>Website for Bokachá, a boba tea and Vietnamese coffee café in Turku.</p>
                             <div class="project-image-gallery">
@@ -197,12 +188,43 @@
                             <div class="development-panel">
                                 <p>Developed by myself as freelance work for the café.</p>
                             </div>
-                            <a href="https://bokacha.fi" target="_blank" class="project-link">
-                                <button class="view-project-btn">View Website</button>
-                            </a>
+                            <a href="https://bokacha.fi" target="_blank" class="project-link view-project-btn">View website</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="project-controls">
+                          <button type="button" class="project-previous" aria-label="Previous project">← Previous</button>
+                          <span class="project-counter" aria-live="polite" aria-atomic="true"></span>
+                          <button type="button" class="project-next" aria-label="Next project">Next →</button>
+                      </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <div class="container education-content">
+                    <div class="title-button-container">
+                        <h3 id="courses-title" style="display: none;">Programming and Web Development Courses</h3>
+                        <button id="minimize-btn" class="minimize-button" style="display: none;">Click to minimize</button>
+                    </div>
+                    <div class="cards-container" id="cards-container" style="display: none;">
+                        <div class="cards-wrapper" id="cards-wrapper">
+                        </div>
+                    </div>
+                    <div id="education-panel" class="education-panel">
+                        <h2>Education</h2>
+                        <p class="education-subtitle">Currently studying at Katedralskolan i Åbo</p>
+                        <a href="https://info.edu.turku.fi/katedral/" target="_blank" class="education-cta">
+                            <p>Katedralskolan i Åbo</p>
+                            <p class="education-subtitle">Upper Secondary School</p>
+                        </a>
+                        <div class="education-cta">
+                            <p>Programming and Web Development Courses</p>
+                            <p class="education-subtitle">Click to view courses</p>
                         </div>
                     </div>
                 </div>
+                <p class="certificates-note" id="certificates-note" style="display: none;">Course certificates available on request</p>
             </section>
 
             <section id="contact">
@@ -213,7 +235,7 @@
                             <a href="https://github.com/arthurlagerlof" target="_blank" class="cta-button">GitHub</a>
                             <a href="https://www.linkedin.com/in/arthur-lagerlöf-85031927b/" target="_blank" class="cta-button">LinkedIn</a>
                         </div>
-                        <p class="contact-email"><a href="mailto:arthur.lagerlof@abo.fi">arthur.lagerlof@abo.fi</a><br><br>+358 40 634 7109</p>
+                        <p class="contact-email"><a href="mailto:arthur@lagerlof.dev">arthur@lagerlof.dev</a><br><br>+358 40 634 7109</p>
                     </div>
                 </div>
             </section>
@@ -226,21 +248,24 @@
         </div>
     </main>
 
+    <script>
+        import '../portfolio/hero';
+    </script>
     <script is:inline>
         // Image rotation
         const images = document.querySelectorAll('.hero-image');
         let currentImage = 0;
 
         function rotateImages() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             images[currentImage].classList.remove('active');
             currentImage = (currentImage + 1) % images.length;
             images[currentImage].classList.add('active');
         }
 
-        setInterval(rotateImages, 5000);
+        setInterval(rotateImages, 10000);
 
         let isExpanded = false;
-        const aboutContent = document.getElementById('about-content');
         const educationPanel = document.getElementById('education-panel');
         const minimizeBtn = document.getElementById('minimize-btn');
         const coursesTitle = document.getElementById('courses-title');
@@ -250,15 +275,13 @@
         // click handler for courses CTA
         document.querySelectorAll('.education-cta')[1].addEventListener('click', () => {
             if (!isExpanded) {
-                aboutContent.style.transform = 'translateX(-300%)';
                 educationPanel.style.transform = 'translateX(300%)';
-                aboutContent.style.opacity = '0';
                 educationPanel.style.opacity = '0';
                 coursesTitle.style.display = 'block';
                 minimizeBtn.style.display = 'block';
                 cardsContainer.style.display = 'flex';
                 document.getElementById('certificates-note').style.display = 'block';
-                aboutContent.parentElement.classList.add('expanded');
+                educationPanel.parentElement.classList.add('expanded');
                 isExpanded = true;
                 generateEducationCards();
             }
@@ -266,15 +289,13 @@
         
         // Click handler for minimize button
         minimizeBtn.addEventListener('click', () => {
-            aboutContent.style.transform = 'translateX(0)';
             educationPanel.style.transform = 'translateX(0)';
-            aboutContent.style.opacity = '1';
             educationPanel.style.opacity = '1';
             coursesTitle.style.display = 'none';
             minimizeBtn.style.display = 'none';
             cardsContainer.style.display = 'none';
             document.getElementById('certificates-note').style.display = 'none';
-            aboutContent.parentElement.classList.remove('expanded');
+            educationPanel.parentElement.classList.remove('expanded');
             isExpanded = false;
         });
 
@@ -375,46 +396,210 @@
             });
         }
 
-        // Project card selection functionality
-        let previousSelectedIndex = 0; 
+        let selectedProjectIndex = 1;
+        let projectScrollFrame = 0;
+        let projectCards = [];
+        let projectDetails = [];
+        let projectButtons = [];
+        const projectStage = document.querySelector('.project-stage');
+        const projectCounter = document.querySelector('.project-counter');
 
-        function selectProjectCard(index) {
-            // Don't do anything if clicking the already selected card
-            if (previousSelectedIndex === index) {
-                return;
-            }
-            
-            const projectCards = document.querySelectorAll('.project-card');
-            
-            projectCards.forEach(card => {
-                card.classList.remove('selected', 'top-unselected', 'bottom-unselected');
-            });
-            
-            projectCards[index].classList.add('selected');
-            
-            projectCards.forEach((card, i) => {
-                if (i !== index) {
-                    if (i === previousSelectedIndex) {
-                        card.classList.add('top-unselected');
-                    } else {
-                        card.classList.add('bottom-unselected');
-                    }
+        function registerProjectCards() {
+            projectCards = Array.from(projectStage.querySelectorAll('.project-card'));
+            projectDetails = projectCards.map(card => card.querySelector('.project-details'));
+            projectButtons = projectCards.map((card, index) => {
+                const title = card.querySelector('h3');
+                let button = card.querySelector('.project-choice');
+                if (!button) {
+                    button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'project-choice';
+                    button.textContent = title.textContent;
+                    button.addEventListener('click', () => {
+                        selectProjectCard(projectCards.indexOf(card));
+                        card.querySelector('h3').focus({ preventScroll: true });
+                    });
+                    card.prepend(button);
+                    card.setAttribute('role', 'group');
+                    card.setAttribute('aria-roledescription', 'slide');
                 }
+                title.tabIndex = -1;
+                button.textContent = title.textContent;
+                card.setAttribute('aria-label', `${index + 1} of ${projectCards.length}: ${title.textContent}`);
+                return button;
             });
-            
-            previousSelectedIndex = index;
+        }
+        registerProjectCards();
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (text) element.textContent = text;
+            return element;
         }
 
-        // click handlers for project cards
-        document.addEventListener('DOMContentLoaded', () => {
-            const projectCards = document.querySelectorAll('.project-card');
-            projectCards.forEach((card, index) => {
-                card.addEventListener('click', () => selectProjectCard(index));
+        // Card text comes from READMEs via the LLM, so it is only ever inserted as text.
+        function fillProjectCard(details, project) {
+            const title = createElement('h3', project.slug === 'funding-advisor' ? 'card-title' : '', project.title);
+            details.replaceChildren(title, createElement('p', '', project.description));
+
+            if (project.images.length) {
+                const gallery = createElement('div', 'project-image-gallery');
+                project.images.forEach(({ src, alt }) => {
+                    const panel = createElement('div', 'project-image-panel');
+                    const image = createElement('img');
+                    image.src = src;
+                    image.alt = alt;
+                    panel.append(image);
+                    gallery.append(panel);
+                });
+                details.append(gallery);
+            }
+            if (project.tech_stack.length) {
+                const stack = createElement('div', 'tech-stack');
+                const content = createElement('div', 'tech-stack-content');
+                project.tech_stack.forEach(({ category, items }) => {
+                    const group = createElement('div', 'tech-category');
+                    const list = createElement('ul');
+                    list.append(...items.map(item => createElement('li', '', item)));
+                    group.append(createElement('h5', '', category), list);
+                    content.append(group);
+                });
+                stack.append(createElement('h4', '', 'Tech Stack'), content);
+                details.append(stack);
+            }
+            if (project.development) {
+                const panel = createElement('div', 'development-panel');
+                panel.append(createElement('p', '', project.development));
+                details.append(panel);
+            }
+
+            const links = project.links.length ? project.links : [
+                { label: 'GitHub', url: project.url },
+                { label: 'View website', url: project.homepage }
+            ];
+            links.forEach(({ label, url }) => {
+                const course = url === '#advanced-course';
+                if (!course && !/^https?:\/\//i.test(url || '')) return;
+                const link = createElement('a', 'project-link view-project-btn', label);
+                link.href = course ? '#' : url;
+                if (course) {
+                    link.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        scrollToAdvancedCourse();
+                    });
+                } else {
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+                }
+                details.append(link, ' ');
             });
-            
-            // Select zonetask by default (index 1)
-            selectProjectCard(1);
-            
+
+            if (project.ai_generated) {
+                details.append(createElement('p', 'ai-summary-tag', 'Summarized automatically based on public github repo'));
+            }
+        }
+
+        // The cards in the HTML are only the fallback for when the backend cannot be reached.
+        async function loadProjects(projectResize) {
+            const api = document.querySelector('.projects-carousel').dataset.api;
+            if (!api) return;
+            let projects;
+            try {
+                const response = await fetch(`${api.replace(/\/$/, '')}/api/projects`, { signal: AbortSignal.timeout(60000) });
+                if (!response.ok) return;
+                projects = await response.json();
+            } catch {
+                return;
+            }
+            if (!projects.length) return;
+
+            const selected = projectCards[selectedProjectIndex];
+            const existing = new Map(projectCards.map(card => [card.dataset.slug, card]));
+            projects.forEach(project => {
+                let card = existing.get(project.slug);
+                if (card) {
+                    existing.delete(project.slug);
+                } else {
+                    card = createElement('div', 'project-card');
+                    card.dataset.slug = project.slug;
+                    card.append(createElement('div', 'project-details'));
+                    projectStage.append(card);
+                }
+                fillProjectCard(card.querySelector('.project-details'), project);
+            });
+            existing.forEach(card => card.remove());
+
+            registerProjectCards();
+            const index = projectCards.indexOf(selected);
+            selectProjectCard(index === -1 ? 0 : index, false);
+            projectResize.disconnect();
+            projectResize.observe(projectStage);
+            projectDetails.forEach(details => projectResize.observe(details));
+        }
+
+        function selectProjectCard(index, animate = true) {
+            selectedProjectIndex = index;
+            projectCards.forEach((card, i) => {
+                const active = i === index;
+                card.classList.toggle('selected', active);
+                const details = projectDetails[i];
+                details.inert = !active;
+                details.setAttribute('aria-hidden', String(!active));
+                projectButtons[i].hidden = active;
+            });
+            projectCounter.textContent = `${index + 1} / ${projectCards.length}`;
+            projectCounter.setAttribute('aria-label', `${projectCards[index].querySelector('h3').textContent}, ${index + 1} of ${projectCards.length}`);
+
+            cancelAnimationFrame(projectScrollFrame);
+            const start = projectStage.scrollLeft;
+            const duration = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 350 : 0;
+            const startTime = performance.now();
+            const scroll = (now) => {
+                const card = projectCards[index];
+                const target = card.offsetLeft - (projectStage.clientWidth - card.offsetWidth) / 2;
+                const progress = duration ? Math.min((now - startTime) / duration, 1) : 1;
+                const ease = 1 - (1 - progress) ** 3;
+                projectStage.scrollLeft = start + (target - start) * ease;
+                if (progress < 1) projectScrollFrame = requestAnimationFrame(scroll);
+            };
+            projectScrollFrame = requestAnimationFrame(scroll);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.projects-carousel').classList.add('carousel-ready');
+            selectProjectCard(1, false);
+            let stageWidth = 0;
+            const projectResize = new ResizeObserver(() => {
+                const stageStyle = getComputedStyle(projectStage);
+                const height = Math.max(...projectCards.map((card, index) => {
+                    const style = getComputedStyle(card);
+                    return projectDetails[index].offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+                })) + parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+                projectStage.style.minHeight = `${height}px`;
+                if (projectStage.clientWidth !== stageWidth) {
+                    stageWidth = projectStage.clientWidth;
+                    cancelAnimationFrame(projectScrollFrame);
+                    const card = projectCards[selectedProjectIndex];
+                    projectStage.scrollLeft = card.offsetLeft - (stageWidth - card.offsetWidth) / 2;
+                }
+            });
+            projectResize.observe(projectStage);
+            projectDetails.forEach(details => projectResize.observe(details));
+            loadProjects(projectResize);
+            projectStage.addEventListener('transitionend', (event) => {
+                if (event.propertyName !== 'flex-basis' || !event.target.classList.contains('project-card')) return;
+                cancelAnimationFrame(projectScrollFrame);
+                const card = projectCards[selectedProjectIndex];
+                projectStage.scrollLeft = card.offsetLeft - (projectStage.clientWidth - card.offsetWidth) / 2;
+            });
+            document.querySelector('.project-previous').addEventListener('click', () => {
+                selectProjectCard((selectedProjectIndex - 1 + projectCards.length) % projectCards.length);
+            });
+            document.querySelector('.project-next').addEventListener('click', () => {
+                selectProjectCard((selectedProjectIndex + 1) % projectCards.length);
+            });
+
             const navButtons = document.querySelectorAll('.hero-cta a, .nav-links a');
             
             navButtons.forEach(button => {
@@ -435,7 +620,11 @@
                             const header = document.querySelector('header');
                             const headerHeight = header.offsetHeight;
                             const buffer = 20;
-                            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - buffer;
+                            const wrapper = document.querySelector('.content-wrapper');
+                            const finalWrapperTop = Math.max(500, window.innerHeight - 300);
+                            const wrapperShift = finalWrapperTop - (wrapper.getBoundingClientRect().top + window.pageYOffset);
+                            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset
+                                + wrapperShift - headerHeight - buffer;
                             
                             window.scrollTo({
                                 top: targetPosition,
@@ -523,19 +712,6 @@
                 }
             }
             
-            // Parallax effect for image, starts at 90px)
-            const heroBackground = document.querySelector('.hero-background');
-            const imageParallaxSpeed = 0.5;
-            
-            if (scrolled >= 90) {
-                const parallaxScroll = scrolled - 90; 
-                const imageOffset = -parallaxScroll * imageParallaxSpeed;
-                heroBackground.style.transform = `translateY(${imageOffset}px)`;
-            } else {
-                // No parallax before 90px scroll
-                heroBackground.style.transform = 'translateY(0)';
-            }
-            
             // Scale hero title 
             const heroTitle = document.querySelector('.hero-content h1');
             if (heroTitle) {
@@ -606,39 +782,23 @@
                 
                 // Wait for scroll to complete, then select Coin Escape project
                 setTimeout(() => {
-                    selectProjectCard(2); 
+                    const index = projectCards.findIndex(card => card.dataset.slug === 'coin-escape');
+                    if (index !== -1) selectProjectCard(index);
                 }, 500);
             }
         }
 
-        // Function to scroll to about section, expand education, and select Advanced Course
+        // Function to expand the courses, select Advanced Course and scroll to them
         function scrollToAdvancedCourse() {
-            // Scroll to about section
-            const aboutSection = document.querySelector('#about');
-            if (aboutSection) {
-                aboutSection.scrollIntoView({ behavior: 'smooth' });
-                
-                // Wait for scroll to complete, then expand education and select course
-                setTimeout(() => {
-                    // Click the education CTA to expand courses
-                    const educationCTA = document.querySelectorAll('.education-cta')[1];
-                    if (educationCTA && !isExpanded) {
-                        educationCTA.click();
-                        
-                        // Wait for expansion, then select Advanced Course card (index 2) if not already selected
-                        setTimeout(() => {
-                            if (previousSelectedCardIndex !== 2) {
-                                selectCard(2);
-                            }
-                        }, 300);
-                    } else if (isExpanded) {
-                        // Already expanded, select course only if not already selected
-                        if (previousSelectedCardIndex !== 2) {
-                            selectCard(2);
-                        }
-                    }
-                }, 500);
+            if (!isExpanded) {
+                // Expanding also selects the Advanced Course
+                document.querySelectorAll('.education-cta')[1].click();
+            } else if (!cardsWrapper.querySelectorAll('.education-card')[2].classList.contains('expanded')) {
+                // selectCard toggles, so only select it when it is closed
+                selectCard(2);
             }
+            // Scroll after expanding, so the layout change cannot move the target
+            document.querySelector('#education').scrollIntoView({ behavior: 'smooth' });
         }
     </script>
 </body>

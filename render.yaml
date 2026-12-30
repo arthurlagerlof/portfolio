@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: portfolio-projects-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: GITHUB_USERNAME
+        value: arthurlagerlof
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: EXCLUDED_REPOS
+        value: portfolio,arthurlagerlof.github.io,Bokacha,pygame-project,kamppan,study-nn-srs,stuhi-turku
